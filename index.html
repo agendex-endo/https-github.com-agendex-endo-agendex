@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendex — Dr. Aldoma Matheus · Endodontia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --teal-50:#E1F5EE;--teal-100:#9FE1CB;--teal-200:#5DCAA5;
+  --teal-400:#1D9E75;--teal-600:#0F6E56;--teal-800:#085041;
+  --gray-50:#F7F7F5;--gray-100:#E8E8E4;--gray-400:#9A9A94;--gray-600:#5F5E5A;
+}
+body{font-family:'DM Sans',sans-serif;background:#F7F7F5;min-height:100vh;}
+
+.shell{max-width:480px;margin:0 auto;min-height:100vh;background:white;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,0.08);}
+
+/* HEADER */
+.header{background:var(--teal-600);padding:32px 24px 24px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.header::after{content:'';position:absolute;bottom:-20px;left:20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.header-logo{font-family:'DM Serif Display',serif;font-size:28px;color:white;letter-spacing:-0.5px;position:relative;}
+.header-logo span{color:var(--teal-100);}
+.header-nome{font-size:15px;font-weight:500;color:white;margin-top:12px;position:relative;}
+.header-sub{font-size:13px;color:var(--teal-100);margin-top:2px;position:relative;}
+.header-desc{font-size:13px;color:rgba(255,255,255,0.7);margin-top:14px;line-height:1.6;position:relative;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);}
+
+/* STEPS */
+.step-bar{display:flex;align-items:center;justify-content:center;padding:16px 24px;background:white;border-bottom:1px solid var(--gray-100);}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400);font-weight:500;}
+.step.active{color:var(--teal-600);}
+.step.done{color:var(--teal-400);}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--gray-100);color:var(--gray-400);border:1.5px solid transparent;}
+.step.active .step-num{background:var(--teal-600);color:white;border-color:var(--teal-600);}
+.step.done .step-num{background:var(--teal-50);color:var(--teal-600);border-color:var(--teal-100);}
+.step-line{flex:1;max-width:40px;height:1px;background:var(--gray-100);margin:0 6px;}
+.step-line.done{background:var(--teal-200);}
+
+/* CONTENT */
+.content{flex:1;padding:24px;}
+.etapa{display:none;flex-direction:column;gap:20px;}
+.etapa.active{display:flex;}
+
+/* CALENDAR */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;}
+.cal-mes{font-family:'DM Serif Display',serif;font-size:20px;color:#1a1a1a;}
+.cal-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--gray-100);background:white;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--gray-600);transition:all 0.15s;}
+.cal-btn:hover{background:var(--teal-50);border-color:var(--teal-100);color:var(--teal-600);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal-dow{text-align:center;font-size:11px;font-weight:600;color:var(--gray-400);padding:6px 0;text-transform:uppercase;letter-spacing:0.5px;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px;cursor:default;color:var(--gray-400);font-weight:500;transition:all 0.15s;}
+.cal-day.disp{background:var(--teal-50);color:var(--teal-600);cursor:pointer;border:1px solid var(--teal-100);}
+.cal-day.disp:hover{background:var(--teal-400);color:white;border-color:var(--teal-400);}
+.cal-day.sel{background:var(--teal-600)!important;color:white!important;border-color:var(--teal-600)!important;}
+.cal-day.pass{color:var(--gray-100);}
+.fuso{font-size:12px;color:var(--gray-400);display:flex;align-items:center;gap:6px;}
+
+/* HORÁRIOS */
+.turno-sec{display:flex;flex-direction:column;gap:10px;}
+.turno-hdr{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:0.6px;display:flex;align-items:center;gap:6px;}
+.hor-btn{width:100%;padding:14px;text-align:center;border:1.5px solid var(--teal-100);border-radius:12px;background:white;color:var(--teal-600);font-size:15px;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.hor-btn:hover{background:var(--teal-50);border-color:var(--teal-400);}
+.hor-btn:active{transform:scale(0.98);}
+
+/* FORMULÁRIO */
+.resumo-box{background:var(--teal-50);border:1px solid var(--teal-100);border-radius:16px;padding:16px 20px;}
+.resumo-lbl{font-size:11px;font-weight:600;color:var(--teal-600);text-transform:uppercase;letter-spacing:0.5px;}
+.resumo-val{font-family:'DM Serif Display',serif;font-size:18px;color:var(--teal-800);margin-top:4px;}
+.resumo-sub{font-size:13px;color:var(--teal-600);margin-top:2px;}
+
+.campo{display:flex;flex-direction:column;gap:8px;}
+.campo label{font-size:13px;font-weight:600;color:#1a1a1a;}
+.campo label span{color:#e53e3e;margin-left:2px;}
+.campo input,.campo textarea{
+  width:100%;font-size:15px;padding:13px 16px;
+  border:1.5px solid var(--gray-100);border-radius:12px;
+  background:white;color:#1a1a1a;font-family:'DM Sans',sans-serif;
+  transition:border-color 0.15s;outline:none;
+}
+.campo input:focus,.campo textarea:focus{border-color:var(--teal-400);}
+.campo textarea{min-height:90px;resize:vertical;line-height:1.6;}
+
+.radio-group{display:flex;flex-direction:column;gap:8px;}
+.radio-item{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 16px;border-radius:12px;border:1.5px solid var(--gray-100);transition:all 0.15s;background:white;}
+.radio-item:hover{border-color:var(--teal-200);background:var(--teal-50);}
+.radio-item.checked{border-color:var(--teal-400);background:var(--teal-50);}
+.radio-circle{width:20px;height:20px;border-radius:50%;border:2px solid var(--gray-100);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.radio-item.checked .radio-circle{border-color:var(--teal-600);background:var(--teal-600);}
+.radio-item.checked .radio-circle::after{content:'';width:8px;height:8px;border-radius:50%;background:white;}
+.radio-text{font-size:15px;color:#1a1a1a;font-weight:500;}
+
+.btn-agendar{
+  width:100%;padding:16px;background:var(--teal-600);color:white;
+  border:none;border-radius:14px;font-size:16px;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'DM Sans',sans-serif;transition:all 0.15s;
+}
+.btn-agendar:hover{background:var(--teal-800);}
+.btn-agendar:active{transform:scale(0.98);}
+.btn-agendar.loading{opacity:0.7;cursor:wait;}
+
+.btn-voltar{background:none;border:none;color:var(--gray-600);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;font-family:'DM Sans',sans-serif;font-weight:500;}
+.btn-voltar:hover{color:var(--teal-600);}
+
+.privacidade{font-size:12px;color:var(--gray-400);line-height:1.6;text-align:center;}
+
+/* SUCESSO */
+.sucesso{display:none;flex-direction:column;align-items:center;text-align:center;padding:48px 24px;gap:16px;}
+.sucesso.on{display:flex;}
+.suc-icon{width:72px;height:72px;border-radius:50%;background:var(--teal-50);display:flex;align-items:center;justify-content:center;border:2px solid var(--teal-100);}
+.suc-icon i{font-size:36px;color:var(--teal-600);}
+.suc-titulo{font-family:'DM Serif Display',serif;font-size:24px;color:#1a1a1a;}
+.suc-sub{font-size:15px;color:var(--gray-600);line-height:1.7;max-width:320px;}
+.wpp-card{background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:16px;padding:16px 20px;width:100%;display:flex;align-items:center;gap:14px;text-align:left;}
+.wpp-icon{font-size:28px;color:#16A34A;flex-shrink:0;}
+.wpp-txt strong{display:block;font-size:15px;font-weight:600;color:#14532D;margin-bottom:3px;}
+.wpp-txt span{font-size:13px;color:#166534;line-height:1.5;}
+
+/* LOADING */
+.loading-state{text-align:center;padding:32px;color:var(--gray-400);font-size:14px;}
+.spin{display:inline-block;animation:spin 1s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="header">
+    <div class="header-logo">Agend<span>ex</span></div>
+    <div class="header-nome">Dr. Aldoma Matheus</div>
+    <div class="header-sub">Especialista em Endodontia · CRO-SP 137.721</div>
+    <div class="header-desc">Plataforma de agendamento para clínicas parceiras.<br>Importante: reservar ao menos 2h por atendimento.</div>
+  </div>
+
+  <div class="step-bar" id="step-bar">
+    <div class="step active" id="s1"><div class="step-num">1</div>Data</div>
+    <div class="step-line" id="sl1"></div>
+    <div class="step" id="s2"><div class="step-num">2</div>Horário</div>
+    <div class="step-line" id="sl2"></div>
+    <div class="step" id="s3"><div class="step-num">3</div>Informações</div>
+  </div>
+
+  <div class="content">
+
+    <!-- ETAPA 1 -->
+    <div class="etapa active" id="e1">
+      <div class="cal-nav">
+        <button class="cal-btn" onclick="mudarMes(-1)" aria-label="Mês anterior"><i class="ti ti-chevron-left"></i></button>
+        <div class="cal-mes" id="cal-titulo">Carregando...</div>
+        <button class="cal-btn" onclick="mudarMes(1)" aria-label="Próximo mês"><i class="ti ti-chevron-right"></i></button>
+      </div>
+      <div id="cal-loading" class="loading-state"><i class="ti ti-loader spin"></i> Buscando disponibilidade...</div>
+      <div class="cal-grid" id="cal-grid" style="display:none;"></div>
+      <div class="fuso"><i class="ti ti-world"></i> Horário de Brasília</div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div class="etapa" id="e2">
+      <button class="btn-voltar" onclick="irEtapa(1)"><i class="ti ti-arrow-left"></i> Voltar</button>
+      <div class="resumo-box">
+        <div class="resumo-lbl">Data selecionada</div>
+        <div class="resumo-val" id="r-data">—</div>
+      </div>
+      <div style="font-size:15px;font-weight:600;color:#1a1a1a;">Escolha um horário</div>
+      <div id="hor-container"></div>
+      <div class="fuso"><i class="ti ti-world"></i> Horário de Brasília</div>
+    </div>
+
+    <!-- ETAPA 3 -->
+    <div class="etapa" id="e3">
+      <button class="btn-voltar" onclick="irEtapa(2)"><i class="ti ti-arrow-left"></i> Voltar</button>
+      <div class="resumo-box">
+        <div class="resumo-lbl">Agendamento</div>
+        <div class="resumo-val" id="r-agend">—</div>
+        <div class="resumo-sub" id="r-hora">—</div>
+      </div>
+      <div class="campo"><label>Nome da clínica <span>*</span></label><input type="text" id="f-clinica" placeholder="Ex: Clínica Oral Pinheiros"></div>
+      <div class="campo"><label>Endereço da clínica <span>*</span></label><input type="text" id="f-end" placeholder="Rua, número, bairro"></div>
+      <div class="campo"><label>WhatsApp de contato <span>*</span></label><input type="tel" id="f-wpp" placeholder="(11) 9 0000-0000"></div>
+      <div class="campo">
+        <label>Endodontia de: <span>*</span></label>
+        <div class="radio-group" id="rg-dente">
+          <div class="radio-item" onclick="selRadio('rg-dente',this)"><div class="radio-circle"></div><div class="radio-text">Incisivo / Canino</div></div>
+          <div class="radio-item" onclick="selRadio('rg-dente',this)"><div class="radio-circle"></div><div class="radio-text">Pré-molar</div></div>
+          <div class="radio-item" onclick="selRadio('rg-dente',this)"><div class="radio-circle"></div><div class="radio-text">Molar</div></div>
+        </div>
+      </div>
+      <div class="campo">
+        <label>Retratamento? <span>*</span></label>
+        <div class="radio-group" id="rg-ret">
+          <div class="radio-item" onclick="selRadio('rg-ret',this)"><div class="radio-circle"></div><div class="radio-text">Sim</div></div>
+          <div class="radio-item" onclick="selRadio('rg-ret',this)"><div class="radio-circle"></div><div class="radio-text">Não</div></div>
+        </div>
+      </div>
+      <div class="campo"><label>Observações do caso</label><textarea id="f-obs" placeholder="Ex: lima fraturada, abcesso, pino intra-canal, paciente ansioso..."></textarea></div>
+      <button class="btn-agendar" id="btn-ag" onclick="confirmar()"><i class="ti ti-calendar-check"></i> Confirmar agendamento</button>
+      <div class="privacidade">Ao agendar, você confirma que leu e concorda com os termos de uso da plataforma Agendex.</div>
+    </div>
+
+  </div>
+
+  <!-- SUCESSO -->
+  <div class="sucesso" id="sucesso">
+    <div class="suc-icon"><i class="ti ti-check"></i></div>
+    <div class="suc-titulo">Agendamento confirmado!</div>
+    <div class="suc-sub" id="suc-txt">Seu horário foi reservado com sucesso.</div>
+    <div class="wpp-card">
+      <i class="ti ti-brand-whatsapp wpp-icon"></i>
+      <div class="wpp-txt">
+        <strong>Notificação enviada</strong>
+        <span>O Dr. Aldoma foi notificado via WhatsApp com todos os detalhes do caso.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbw04gF0SD-2bv4xtSz9n0AXdt_IavR3YXHOFBtQ5UHTiy2B7nxwPUE4uIrB7DMsLy8Q/exec";
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DIAS_S = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DIAS_F = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+
+const hoje = new Date();
+let calMes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+let dispData = {};
+let dataSel = null, horaSel = null;
+
+async function init() {
+  try {
+    const r = await fetch(API + "?acao=disponibilidade");
+    dispData = await r.json();
+  } catch(e) {
+    dispData = {};
+  }
+  document.getElementById('cal-loading').style.display = 'none';
+  document.getElementById('cal-grid').style.display = 'grid';
+  buildCal();
+}
+
+function fmtKey(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function buildCal() {
+  document.getElementById('cal-titulo').textContent = MESES[calMes.getMonth()] + ' ' + calMes.getFullYear();
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  DIAS_S.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow'; el.textContent = d[0]; grid.appendChild(el);
+  });
+  const primeiro = new Date(calMes.getFullYear(), calMes.getMonth(), 1).getDay();
+  for (let i=0;i<primeiro;i++) { const el=document.createElement('div'); el.className='cal-day'; grid.appendChild(el); }
+  const total = new Date(calMes.getFullYear(), calMes.getMonth()+1, 0).getDate();
+  for (let d=1;d<=total;d++) {
+    const dataD = new Date(calMes.getFullYear(), calMes.getMonth(), d);
+    const key = fmtKey(dataD);
+    const el = document.createElement('div');
+    el.textContent = d;
+    const passado = dataD < new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    if (passado) {
+      el.className = 'cal-day pass';
+    } else if (dispData[key] && dispData[key].length > 0) {
+      el.className = 'cal-day disp' + (key===dataSel?' sel':'');
+      el.onclick = () => selecionarDia(key, d, dataD);
+    } else {
+      el.className = 'cal-day';
+    }
+    grid.appendChild(el);
+  }
+}
+
+function mudarMes(d) {
+  calMes = new Date(calMes.getFullYear(), calMes.getMonth()+d, 1);
+  buildCal();
+}
+
+function selecionarDia(key, d, dataObj) {
+  dataSel = key;
+  buildCal();
+  const nomeDia = DIAS_F[dataObj.getDay()];
+  const label = nomeDia.charAt(0).toUpperCase()+nomeDia.slice(1)+', '+d+' de '+MESES[dataObj.getMonth()];
+  document.getElementById('r-data').textContent = label;
+  buildHorarios(key, label);
+  irEtapa(2);
+}
+
+function buildHorarios(key, label) {
+  const slots = dispData[key] || [];
+  const manha = slots.filter(h => parseInt(h) < 13);
+  const tarde  = slots.filter(h => parseInt(h) >= 13);
+  let html = '';
+  if (manha.length) {
+    html += '<div class="turno-sec"><div class="turno-hdr"><i class="ti ti-sun"></i> Manhã</div>';
+    manha.forEach(h => { html += '<button class="hor-btn" onclick="selecionarHora(\''+h+'\',\''+label+'\')">'+h+'</button>'; });
+    html += '</div>';
+  }
+  if (tarde.length) {
+    html += '<div class="turno-sec" style="margin-top:'+(manha.length?'8px':'0')+'"><div class="turno-hdr"><i class="ti ti-sun-high"></i> Tarde</div>';
+    tarde.forEach(h => { html += '<button class="hor-btn" onclick="selecionarHora(\''+h+'\',\''+label+'\')">'+h+'</button>'; });
+    html += '</div>';
+  }
+  if (!manha.length && !tarde.length) html = '<div class="loading-state">Nenhum horário disponível.</div>';
+  document.getElementById('hor-container').innerHTML = html;
+}
+
+function selecionarHora(h, label) {
+  horaSel = h;
+  document.getElementById('r-agend').textContent = label;
+  document.getElementById('r-hora').textContent = 'às '+h+' · Horário de Brasília';
+  irEtapa(3);
+}
+
+function selRadio(gid, item) {
+  document.querySelectorAll('#'+gid+' .radio-item').forEach(el => el.classList.remove('checked'));
+  item.classList.add('checked');
+}
+
+async function confirmar() {
+  const clinica  = document.getElementById('f-clinica').value.trim();
+  const endereco = document.getElementById('f-end').value.trim();
+  const wpp      = document.getElementById('f-wpp').value.trim();
+  const dente    = document.querySelector('#rg-dente .checked .radio-text')?.textContent || '';
+  const retrat   = document.querySelector('#rg-ret .checked .radio-text')?.textContent || '';
+  const obs      = document.getElementById('f-obs').value.trim();
+
+  if (!clinica || !wpp || !dente || !retrat) { alert('Preencha todos os campos obrigatórios.'); return; }
+
+  const btn = document.getElementById('btn-ag');
+  btn.classList.add('loading');
+  btn.innerHTML = '<i class="ti ti-loader spin"></i> Agendando...';
+
+  const dados = { acao:'agendar', data:dataSel, horario:horaSel, clinica, endereco, whatsapp:wpp, tipo_dente:dente, retratamento:retrat, observacoes:obs };
+
+  try {
+    await fetch(API, { method:'POST', body: JSON.stringify(dados) });
+  } catch(e) {}
+
+  document.getElementById('step-bar').style.display = 'none';
+  document.querySelector('.content').style.display = 'none';
+  document.getElementById('suc-txt').textContent = clinica+' · '+document.getElementById('r-agend').textContent+' às '+horaSel;
+  document.getElementById('sucesso').classList.add('on');
+}
+
+function irEtapa(n) {
+  document.querySelectorAll('.etapa').forEach(e => e.classList.remove('active'));
+  document.getElementById('e'+n).classList.add('active');
+  for (let i=1;i<=3;i++) {
+    const s = document.getElementById('s'+i);
+    s.classList.remove('active','done');
+    if (i<n) s.classList.add('done');
+    else if (i===n) s.classList.add('active');
+  }
+  for (let i=1;i<=2;i++) document.getElementById('sl'+i).classList.toggle('done', i<n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+init();
+</script>
+</body>
+</html>
